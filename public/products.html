@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products — InventoryPro</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/theme.js"></script>
+  <style>
+    .app-layout { display: flex; min-height: 100vh; }
+
+    .sidebar {
+      width: 240px; flex-shrink: 0;
+      background: var(--bg-2); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      padding: 24px 16px; position: sticky; top: 0; height: 100vh;
+    }
+
+    .sidebar-logo {
+      font-family: 'Syne', sans-serif; font-weight: 800; font-size: 17px;
+      color: var(--accent); display: flex; align-items: center; gap: 8px;
+      padding: 4px 10px 24px; border-bottom: 1px solid var(--border); margin-bottom: 16px;
+    }
+    .sidebar-logo::before { content: ''; width: 7px; height: 7px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 8px var(--accent-glow); }
+
+    .nav-section { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-3); padding: 0 10px; margin: 16px 0 6px; }
+
+    .sidebar-link {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 12px; border-radius: var(--radius-sm);
+      color: var(--text-2); font-size: 14px; font-weight: 500;
+      transition: var(--transition); margin-bottom: 2px;
+    }
+    .sidebar-link:hover { background: var(--bg-3); color: var(--text); }
+    .sidebar-link.active { background: var(--accent-dim); color: var(--accent); }
+    .sidebar-icon { font-size: 16px; width: 20px; text-align: center; }
+    .sidebar-spacer { flex: 1; }
+
+    .sidebar-user {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px; background: var(--bg-3);
+      border-radius: var(--radius-sm); border: 1px solid var(--border);
+    }
+    .user-avatar { width: 34px; height: 34px; background: var(--accent-dim); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+    .user-info { flex: 1; min-width: 0; }
+    .user-name { font-size: 13px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .user-role { font-size: 11.5px; color: var(--text-3); }
+    .logout-btn { background: none; border: none; color: var(--text-3); cursor: pointer; font-size: 16px; padding: 4px; transition: var(--transition); }
+    .logout-btn:hover { color: var(--rose); }
+
+    .main-content { flex: 1; overflow: auto; }
+
+    .topbar {
+      background: var(--bg); border-bottom: 1px solid var(--border);
+      padding: 16px 32px; display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 10;
+    }
+    .topbar h1 { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; }
+
+    .content-area { padding: 28px 32px; }
+
+    /* Form card */
+    .form-section {
+      background: var(--bg-2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px; margin-bottom: 24px;
+    }
+    .form-section h3 { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; margin-bottom: 20px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .form-grid .form-group { margin-bottom: 0; }
+
+    .form-footer { display: flex; gap: 10px; margin-top: 16px; align-items: center; }
+
+    /* Table section */
+    .table-section {
+      background: var(--bg-2); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+    }
+
+    .table-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+
+    .table-header h3 { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; }
+
+    .stock-badge {
+      display: inline-flex; align-items: center;
+      padding: 3px 9px; border-radius: 99px;
+      font-size: 11.5px; font-weight: 500;
+    }
+    .stock-ok  { background: var(--accent-dim); color: var(--accent); }
+    .stock-low { background: var(--amber-dim); color: var(--amber); }
+    .stock-out { background: var(--rose-dim); color: var(--rose); }
+
+    @media (max-width: 700px) {
+      .sidebar { display: none; }
+      .topbar { padding: 14px 20px; }
+      .content-area { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-logo">InventoryPro</div>
+      <span class="nav-section">Main</span>
+      <a href="dashboard.html" class="sidebar-link"><span class="sidebar-icon">📊</span> Dashboard</a>
+      <a href="products.html" class="sidebar-link active"><span class="sidebar-icon">📦</span> Products</a>
+      <a href="categories.html" class="sidebar-link"><span class="sidebar-icon">📂</span> Categories</a>
+      <a href="suppliers.html" class="sidebar-link"><span class="sidebar-icon">🚚</span> Suppliers</a>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-user">
+        <div class="user-avatar" id="userInitial">U</div>
+        <div class="user-info">
+          <div class="user-name" id="userName">User</div>
+          <div class="user-role" id="userRole">Staff</div>
+        </div>
+        <button class="logout-btn" onclick="logout()" title="Logout">⏻</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <div class="topbar">
+        <h1>📦 Products</h1>
+        <button class="theme-toggle" title="Toggle theme">
+          <span class="icon-moon">🌙</span>
+          <span class="icon-sun">☀️</span>
+        </button>
+      </div>
+
+      <div class="content-area">
+
+        <!-- Add Form -->
+        <div class="form-section">
+          <h3>Add Product</h3>
+          <p id="message" class="message"></p>
+          <form id="productForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Product Name</label>
+                <input type="text" id="name" placeholder="e.g. Wireless Mouse" required />
+              </div>
+              <div class="form-group">
+                <label>SKU</label>
+                <input type="text" id="sku" placeholder="e.g. WM-001" required />
+              </div>
+              <div class="form-group">
+                <label>Price (₹)</label>
+                <input type="number" id="price" placeholder="0.00" step="0.01" required />
+              </div>
+              <div class="form-group">
+                <label>Stock</label>
+                <input type="number" id="stock" placeholder="0" required />
+              </div>
+              <div class="form-group">
+                <label>Reorder Level</label>
+                <input type="number" id="reorderLevel" placeholder="5" value="5" />
+              </div>
+              <div class="form-group">
+                <label>Category</label>
+                <input type="text" id="category" placeholder="Electronics" />
+              </div>
+              <div class="form-group">
+                <label>Supplier</label>
+                <input type="text" id="supplier" placeholder="Supplier name" />
+              </div>
+            </div>
+            <div class="form-footer">
+              <button class="btn primary" type="submit">Save Product</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Table -->
+        <div class="table-section">
+          <div class="table-header">
+            <h3>All Products</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>SKU</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Category</th>
+                  <th>Supplier</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="productTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/products.js"></script>
+  <script>
+    const user = getUser?.() || {};
+    document.getElementById('userName').textContent = user?.name || 'User';
+    document.getElementById('userRole').textContent = user?.role || 'Staff';
+    document.getElementById('userInitial').textContent = (user?.name || 'U')[0].toUpperCase();
+  </script>
+
+</body>
+</html>

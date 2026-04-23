@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — InventoryPro</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/theme.js"></script>
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse 50% 60% at 80% 20%, rgba(110,231,183,0.06) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 10% 80%, rgba(96,165,250,0.05) 0%, transparent 60%),
+        var(--bg);
+    }
+
+    .auth-shell {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: min(900px, 96%);
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      animation: fadeUp 0.5s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform: translateY(20px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+
+    /* Left panel */
+    .auth-panel {
+      background: linear-gradient(160deg, #0d1f17 0%, #0a1a2e 100%);
+      padding: 56px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .auth-panel::before {
+      content: '';
+      position: absolute;
+      bottom: -80px; right: -80px;
+      width: 260px; height: 260px;
+      background: radial-gradient(circle, rgba(110,231,183,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .auth-panel .logo {
+      margin-bottom: 48px;
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .auth-panel .logo::before {
+      content: '';
+      width: 7px; height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    .auth-panel h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .auth-panel p {
+      color: var(--text-2);
+      line-height: 1.7;
+      font-size: 14.5px;
+    }
+
+    .auth-panel .bullets {
+      margin-top: 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bullet {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      color: var(--text-2);
+    }
+
+    .bullet-dot {
+      width: 6px; height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Right form */
+    .auth-form-wrap {
+      padding: 56px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .auth-form-wrap h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .auth-subtitle {
+      color: var(--text-2);
+      font-size: 13.5px;
+      margin-bottom: 32px;
+    }
+
+    .auth-top-bar {
+      position: fixed;
+      top: 16px; right: 20px;
+      z-index: 100;
+    }
+
+    .auth-form-wrap .btn.primary {
+      width: 100%;
+      justify-content: center;
+      padding: 13px;
+      font-size: 15px;
+      margin-top: 6px;
+    }
+
+    .auth-footer {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 13.5px;
+      color: var(--text-3);
+    }
+
+    .auth-footer a { color: var(--accent); }
+    .auth-footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 640px) {
+      .auth-shell { grid-template-columns: 1fr; }
+      .auth-panel { display: none; }
+      .auth-form-wrap { padding: 40px 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-top-bar">
+    <button class="theme-toggle" title="Toggle theme">
+      <span class="icon-moon">🌙</span>
+      <span class="icon-sun">☀️</span>
+    </button>
+  </div>
+
+  <div class="auth-shell">
+
+    <!-- Left panel -->
+    <div class="auth-panel">
+      <div class="logo">InventoryPro</div>
+      <h2>Welcome<br/>back 👋</h2>
+      <p>Login to manage your inventory efficiently and securely.</p>
+      <div class="bullets">
+        <div class="bullet"><span class="bullet-dot"></span> Real-time stock tracking</div>
+        <div class="bullet"><span class="bullet-dot"></span> Role-based access control</div>
+        <div class="bullet"><span class="bullet-dot"></span> Low stock alerts</div>
+      </div>
+    </div>
+
+    <!-- Right form -->
+    <div class="auth-form-wrap">
+      <h3>Sign in</h3>
+      <p class="auth-subtitle">Enter your credentials to continue</p>
+
+      <p id="message" class="message"></p>
+
+      <div id="loginForm">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" id="email" placeholder="you@company.com" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="password" placeholder="••••••••" required />
+        </div>
+        <button class="btn primary" onclick="handleLogin()">Login →</button>
+      </div>
+
+      <p class="auth-footer">
+        New here? <a href="register.html">Create an account</a>
+      </p>
+    </div>
+
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/login.js"></script>
+  <script>
+    function handleLogin() {
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      document.getElementById('loginForm').dispatchEvent(new Event('submit'));
+    }
+    // Support original form submission
+    document.getElementById('loginForm').addEventListener('submit', function(e){ e.preventDefault(); });
+  </script>
+
+</body>
+</html>

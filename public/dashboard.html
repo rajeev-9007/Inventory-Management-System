@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — InventoryPro</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/theme.js"></script>
+  <style>
+    /* Sidebar layout */
+    .app-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: 240px;
+      flex-shrink: 0;
+      background: var(--bg-2);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 24px 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .sidebar-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .sidebar-logo::before {
+      content: '';
+      width: 7px; height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--accent-glow);
+    }
+
+    .nav-section {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-3);
+      padding: 0 10px;
+      margin: 16px 0 6px;
+    }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      color: var(--text-2);
+      font-size: 14px;
+      font-weight: 500;
+      transition: var(--transition);
+      margin-bottom: 2px;
+    }
+
+    .sidebar-link:hover { background: var(--bg-3); color: var(--text); }
+
+    .sidebar-link.active {
+      background: var(--accent-dim);
+      color: var(--accent);
+    }
+
+    .sidebar-icon { font-size: 16px; width: 20px; text-align: center; }
+
+    .sidebar-spacer { flex: 1; }
+
+    .sidebar-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      background: var(--bg-3);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .user-avatar {
+      width: 34px; height: 34px;
+      background: var(--accent-dim);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .user-info { flex: 1; min-width: 0; }
+    .user-name { font-size: 13px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .user-role { font-size: 11.5px; color: var(--text-3); }
+
+    .logout-btn {
+      background: none;
+      border: none;
+      color: var(--text-3);
+      cursor: pointer;
+      font-size: 16px;
+      padding: 4px;
+      transition: var(--transition);
+    }
+    .logout-btn:hover { color: var(--rose); }
+
+    /* ── MAIN CONTENT ── */
+    .main-content {
+      flex: 1;
+      overflow: auto;
+    }
+
+    .topbar {
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .topbar h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .topbar-meta { color: var(--text-3); font-size: 13px; }
+
+    .content-area { padding: 32px; }
+
+    /* Stats */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      position: relative;
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .stat-card:hover { transform: translateY(-2px); border-color: var(--border-hover); }
+
+    .stat-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-3);
+      margin-bottom: 10px;
+    }
+
+    .stat-val {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--text);
+    }
+
+    .stat-accent { position: absolute; bottom: 0; left: 0; right: 0; height: 3px; }
+    .stat-accent.green { background: var(--accent); }
+    .stat-accent.amber { background: var(--amber); }
+    .stat-accent.blue  { background: var(--blue); }
+    .stat-accent.rose  { background: var(--rose); }
+
+    /* Quick actions */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .quick-card {
+      background: var(--bg-3);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: var(--transition);
+      color: var(--text-2);
+    }
+
+    .quick-card:hover {
+      background: var(--bg-4);
+      border-color: var(--border-hover);
+      color: var(--text);
+      transform: translateY(-2px);
+    }
+
+    .quick-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .quick-icon.g { background: var(--accent-dim); }
+    .quick-icon.b { background: var(--blue-dim); }
+    .quick-icon.a { background: var(--amber-dim); }
+
+    .quick-label { font-size: 14px; font-weight: 500; }
+    .quick-sub { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+
+    .section-card {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .section-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .quick-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 700px) {
+      .sidebar { display: none; }
+      .topbar { padding: 14px 20px; }
+      .content-area { padding: 20px; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">InventoryPro</div>
+
+      <span class="nav-section">Main</span>
+      <a href="dashboard.html" class="sidebar-link active">
+        <span class="sidebar-icon">📊</span> Dashboard
+      </a>
+      <a href="products.html" class="sidebar-link">
+        <span class="sidebar-icon">📦</span> Products
+      </a>
+      <a href="categories.html" class="sidebar-link">
+        <span class="sidebar-icon">📂</span> Categories
+      </a>
+      <a href="suppliers.html" class="sidebar-link">
+        <span class="sidebar-icon">🚚</span> Suppliers
+      </a>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="sidebar-user">
+        <div class="user-avatar" id="userInitial">U</div>
+        <div class="user-info">
+          <div class="user-name" id="userName">Loading…</div>
+          <div class="user-role" id="userRole">—</div>
+        </div>
+        <button class="logout-btn" onclick="logout()" title="Logout">⏻</button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main-content">
+      <div class="topbar">
+        <div>
+          <h1>Dashboard</h1>
+          <div class="topbar-meta" id="welcomeText">Loading…</div>
+        </div>
+        <div class="badge green" id="todayDate"></div>
+        <button class="theme-toggle" title="Toggle theme">
+          <span class="icon-moon">🌙</span>
+          <span class="icon-sun">☀️</span>
+        </button>
+      </div>
+
+      <div class="content-area">
+
+        <!-- Stats -->
+        <div class="stats-row">
+          <div class="stat-card">
+            <div class="stat-label">Total Products</div>
+            <div class="stat-val" id="totalProducts">—</div>
+            <div class="stat-accent green"></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Low Stock</div>
+            <div class="stat-val" id="lowStock">—</div>
+            <div class="stat-accent amber"></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Categories</div>
+            <div class="stat-val" id="totalCategories">—</div>
+            <div class="stat-accent blue"></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Suppliers</div>
+            <div class="stat-val" id="totalSuppliers">—</div>
+            <div class="stat-accent rose"></div>
+          </div>
+        </div>
+
+        <!-- Quick actions -->
+        <div class="section-card">
+          <h3>⚡ Quick Actions</h3>
+          <div class="quick-grid">
+            <a href="products.html" class="quick-card">
+              <div class="quick-icon g">➕</div>
+              <div>
+                <div class="quick-label">Add Product</div>
+                <div class="quick-sub">Create a new inventory item</div>
+              </div>
+            </a>
+            <a href="categories.html" class="quick-card">
+              <div class="quick-icon b">📂</div>
+              <div>
+                <div class="quick-label">Add Category</div>
+                <div class="quick-sub">Organise your catalog</div>
+              </div>
+            </a>
+            <a href="suppliers.html" class="quick-card">
+              <div class="quick-icon a">🚚</div>
+              <div>
+                <div class="quick-label">Add Supplier</div>
+                <div class="quick-sub">Manage supplier contacts</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/dashboard.js"></script>
+  <script>
+    // Populate sidebar user info
+    const user = getUser?.() || {};
+    document.getElementById('userName').textContent = user?.name || 'User';
+    document.getElementById('userRole').textContent = user?.role || 'Staff';
+    document.getElementById('userInitial').textContent = (user?.name || 'U')[0].toUpperCase();
+    document.getElementById('welcomeText').textContent = `Good ${new Date().getHours()<12?'morning':'afternoon'}, ${user?.name?.split(' ')[0] || 'User'} 👋`;
+    document.getElementById('todayDate').textContent = new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short'});
+  </script>
+
+</body>
+</html>

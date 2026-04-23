@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>InventoryPro — Smarter Stock Management</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/theme.js"></script>
+  <style>
+    /* ── HERO ── */
+    .hero-wrap {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 40%, rgba(110,231,183,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(96,165,250,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    .hero-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 680px;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 99px;
+      background: var(--accent-dim);
+      border: 1px solid rgba(110,231,183,0.2);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 500;
+      margin-bottom: 28px;
+      letter-spacing: 0.02em;
+    }
+
+    .pill::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .hero-content h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+
+    .hero-content h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .hero-content p {
+      font-size: 17px;
+      color: var(--text-2);
+      max-width: 520px;
+      margin-bottom: 36px;
+      line-height: 1.7;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-buttons .btn { padding: 13px 28px; font-size: 15px; }
+
+    /* ── FEATURES ── */
+    .features-section {
+      padding: 80px 0;
+      position: relative;
+    }
+
+    .section-label {
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .section-heading {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 48px;
+      color: var(--text);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent-glow), transparent);
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .feature-card:hover { border-color: var(--border-hover); transform: translateY(-3px); }
+    .feature-card:hover::before { opacity: 1; }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 18px;
+    }
+
+    .feature-icon.green { background: var(--accent-dim); }
+    .feature-icon.blue  { background: var(--blue-dim); }
+    .feature-icon.amber { background: var(--amber-dim); }
+
+    .feature-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .feature-card p { color: var(--text-2); font-size: 14px; line-height: 1.6; }
+
+    /* ── CTA STRIP ── */
+    .cta-strip {
+      margin: 0 0 80px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-strip::after {
+      content: '';
+      position: absolute;
+      right: -60px; top: -60px;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-strip h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .cta-strip p { color: var(--text-2); margin-top: 6px; }
+
+    /* ── FOOTER ── */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--text-3);
+      font-size: 13px;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <div class="logo">InventoryPro</div>
+      <div class="nav-links">
+        <button class="theme-toggle" title="Toggle theme">
+          <span class="icon-moon">🌙</span>
+          <span class="icon-sun">☀️</span>
+        </button>
+        <a href="login.html" class="btn secondary sm">Login</a>
+        <a href="register.html" class="btn primary sm">Get Started</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <div class="hero-wrap">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-body">
+      <div class="container">
+        <div class="hero-content">
+          <div class="pill">v2.0 — Now with real-time alerts</div>
+          <h1>Manage Your<br />Inventory <em>Smarter</em></h1>
+          <p>A modern inventory platform to track products, categories, and suppliers — all in one place. Built for speed, clarity, and control.</p>
+          <div class="hero-buttons">
+            <a href="login.html" class="btn primary">Get Started →</a>
+            <a href="register.html" class="btn secondary">Create Account</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <section class="features-section">
+    <div class="container">
+      <div class="section-label">Why InventoryPro</div>
+      <div class="section-heading">Everything you need to<br/>stay on top of stock</div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon green">🔐</div>
+          <h3>Secure Authentication</h3>
+          <p>JWT-based login with role-based access for Staff, Manager, and Admin — keep the right people in the right places.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon blue">📦</div>
+          <h3>Product Tracking</h3>
+          <p>Monitor stock levels, prices, and SKUs in real time. Get low-stock alerts before you run out.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon amber">🗂️</div>
+          <h3>Categories & Suppliers</h3>
+          <p>Organize your catalog into clean categories and maintain detailed supplier profiles with contact info.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="container">
+    <div class="cta-strip">
+      <div>
+        <h2>Ready to take control?</h2>
+        <p>Set up your account in under 60 seconds.</p>
+      </div>
+      <a href="register.html" class="btn primary" style="padding:14px 32px; font-size:15px;">Create Free Account →</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      © 2026 InventoryPro. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
