@@ -58,5 +58,28 @@ async function deleteProduct(id) {
     alert(error.message);
   }
 }
+let scanner;
+
+window.startScanner = function () {
+  const scannerDiv = document.getElementById("scanner");
+
+  scanner = new Html5Qrcode("scanner");
+
+  scanner.start(
+    { facingMode: "environment" },
+    { fps: 10, qrbox: 250 },
+
+    (decodedText) => {
+      document.getElementById("sku").value = decodedText;
+
+      scanner.stop();
+      scanner.clear();
+    },
+
+    (error) => {
+      console.log(error);
+    }
+  );
+};
 
 loadProducts();

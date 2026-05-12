@@ -9,7 +9,8 @@ const userSchema = new mongoose.Schema(
     role: {
       type: String,
       enum: ["staff", "manager", "admin"],
-      default: "staff"
+      default: "staff",
+       lowercase: true
     }
   },
   { timestamps: true }

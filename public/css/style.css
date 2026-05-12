@@ -382,3 +382,40 @@ tbody tr:last-child td { border-bottom: none; }
   .nav-links a span { display: none; }
   .section-header { flex-direction: column; align-items: flex-start; }
 }
+/* wrapper */
+.input-group {
+  position: relative;
+  width: 100%;
+}
+
+/* input */
+.input-group input {
+  width: 100%;
+  padding: 12px 45px 12px 12px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+}
+
+/* scan button */
+.scan-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  
+  background: #4f46e5;
+  color: white;
+  border: none;
+  padding: 8px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* hover */
+.scan-btn:hover {
+  background: #4338ca;
+}
